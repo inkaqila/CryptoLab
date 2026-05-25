@@ -125,7 +125,7 @@ Tidak seperti kalkulator cipher biasa, CryptoLab menampilkan **setiap langkah pe
 
 **1. Clone repository**
 ```bash
-git clone https://github.com/username/cryptolab.git
+git clone  https://github.com/inkaqila/CryptoLab.git
 cd cryptolab
 ```
 
