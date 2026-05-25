@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Not Found{% endblock %}
+{% block content %}
+<div style="text-align:center;padding:120px 24px;">
+  <div style="font-size:72px;font-family:var(--font-mono);color:var(--accent);margin-bottom:16px">404</div>
+  <h2 style="font-family:var(--font-display);font-size:28px;margin-bottom:12px">Page Not Found</h2>
+  <p style="color:var(--text-secondary);margin-bottom:32px">The cipher or page you're looking for doesn't exist.</p>
+  <a href="{{ url_for('index') }}" class="btn btn-primary">← Back to Dashboard</a>
+</div>
+{% endblock %}

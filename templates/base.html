@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}CryptoLab{% endblock %} — Kriptografi Klasik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}"/>
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════════════════════════ -->
+<nav class="navbar" role="navigation">
+  <div class="nav-inner">
+    <a href="{{ url_for('index') }}" class="nav-brand">
+      <span class="brand-icon">⬡</span>
+      <span>Crypto<strong>Lab</strong></span>
+    </a>
+
+    <div class="nav-links">
+      {% for slug, c in ciphers.items() %}
+      <a href="{{ url_for('cipher_page', slug=slug) }}"
+         class="nav-link {% if request.endpoint == 'cipher_page' and request.view_args.get('slug') == slug %}active{% endif %}">
+        {{ c.name.split()[0] }}
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="historyToggle" title="Riwayat" aria-label="Buka riwayat">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 3h18v4H3zM3 10h18v4H3zM3 17h18v4H3z"/>
+        </svg>
+        {% if history %}<span class="badge-dot"></span>{% endif %}
+      </button>
+      <button class="icon-btn theme-toggle" id="themeToggle" title="Ganti tema" aria-label="Ganti dark/light mode">
+        <svg class="sun-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="moon-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HISTORY DRAWER ══════════════════════════════════════════════════════════ -->
+<div class="history-drawer" id="historyDrawer" aria-hidden="true">
+  <div class="drawer-header">
+    <span class="drawer-title">Riwayat</span>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn-xs btn-ghost" id="clearHistoryBtn">Hapus</button>
+      <button class="icon-btn" id="historyClose" aria-label="Tutup riwayat">✕</button>
+    </div>
+  </div>
+  <div class="drawer-body" id="historyList">
+    {% if history %}
+      {% for entry in history %}
+      <div class="history-item">
+        <div class="history-meta">
+          <span class="history-cipher badge-{{ entry.slug }}">{{ entry.cipher }}</span>
+          <span class="history-mode">{{ entry.mode }}</span>
+          <span class="history-time">{{ entry.timestamp }}</span>
+        </div>
+        <div class="history-text">{{ entry.plaintext }}</div>
+        <div class="history-arrow">→</div>
+        <div class="history-result">{{ entry.result }}</div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="history-empty">Belum ada riwayat. Proses cipher untuk melihat hasilnya di sini.</div>
+    {% endif %}
+  </div>
+</div>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<!-- ══ MAIN CONTENT ═════════════════════════════════════════════════════════════ -->
+<main class="main-content">
+  {% block content %}{% endblock %}
+</main>
+
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<footer class="footer">
+  <span>CryptoLab © 2026</span>
+  <span class="footer-sep">·</span>
+  <span>Simulator Kriptografi Klasik</span>
+  <span class="footer-sep">·</span>
+  <span>Inka Aqila</span>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
